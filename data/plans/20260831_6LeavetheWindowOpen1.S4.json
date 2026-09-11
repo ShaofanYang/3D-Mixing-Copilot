@@ -1,0 +1,311 @@
+{
+  "records": [
+    {
+      "stem": "vocal",
+      "role": "bed",
+      "layer": "mixed",
+      "base": {
+        "az": 0.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.18,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Lead vocal stays fixed at the front-centre as the listener’s emotional and spatial reference.",
+      "_repairs": []
+    },
+    {
+      "stem": "backing_vocal",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 120.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 0.9,
+      "rev_send": 0.28,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "bridge": "static",
+          "verse": "static"
+        }
+      },
+      "why": "Backing vocal sits behind and slightly above to support the lead without masking its front focus.",
+      "_repairs": [
+        "upper_energy_cap"
+      ]
+    },
+    {
+      "stem": "bass",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 55.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.16,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Bass is kept forward and stable to anchor the groove in a close, intimate room.",
+      "_repairs": []
+    },
+    {
+      "stem": "drum",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 58.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.17,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Cajón-like drum remains near the front with little ambience so the pulse feels hand-played and immediate.",
+      "_repairs": []
+    },
+    {
+      "stem": "guitar",
+      "role": "bed",
+      "layer": "mixed",
+      "base": {
+        "az": 68.0,
+        "el": 8.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.22,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Spanish acoustic guitar sits just off the vocal plane with a little height, acting as the main harmonic partner in front of the listener.",
+      "_repairs": []
+    },
+    {
+      "stem": "percussion",
+      "role": "object",
+      "layer": "upper",
+      "base": {
+        "az": 0.0,
+        "el": 20.25,
+        "dist": 0.85
+      },
+      "traj": {
+        "type": "arc",
+        "period_bars": 8.0,
+        "phase": 0.2,
+        "direction": 1,
+        "d_az": 14.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 0.7,
+      "rev_send": 0.2,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "bridge": "arc",
+          "intro": "static",
+          "outro": "static",
+          "verse": "arc"
+        }
+      },
+      "why": "Light percussion gets a subtle side-to-side lift to add human detail and motion without breaking the near-field realism.",
+      "_repairs": [
+        "reseed_greedy_maxmin"
+      ]
+    },
+    {
+      "stem": "synth",
+      "role": "object",
+      "layer": "upper",
+      "base": {
+        "az": -169.968,
+        "el": 22.263,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "breathe",
+        "period_bars": 8.0,
+        "phase": 0.35,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 0.8,
+      "rev_send": 0.3,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "intro": "static",
+          "outro": "static",
+          "verse": "breathe"
+        }
+      },
+      "why": "The late-entry synth is lifted high and gently breathing in depth so it adds atmosphere around the acoustic core rather than competing with it.",
+      "_repairs": [
+        "radial_range",
+        "reseed_greedy_maxmin"
+      ]
+    }
+  ],
+  "reverb_amount": 0.2
+}

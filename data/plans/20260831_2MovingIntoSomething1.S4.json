@@ -1,0 +1,349 @@
+{
+  "records": [
+    {
+      "stem": "vocal",
+      "role": "bed",
+      "layer": "mixed",
+      "base": {
+        "az": 0.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.2,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Lead vocal stays fixed at the front centre as the scene reference and emotional anchor.",
+      "_repairs": []
+    },
+    {
+      "stem": "backing_vocal",
+      "role": "bed",
+      "layer": "upper",
+      "base": {
+        "az": 120.0,
+        "el": 18.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.38,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "bridge": "static",
+          "chorus": "static",
+          "intro": "static",
+          "outro": "static",
+          "pre-chorus": "static",
+          "verse": "static"
+        }
+      },
+      "why": "Backing vocals sit behind and slightly above to widen hooks without competing with the lead.",
+      "_repairs": []
+    },
+    {
+      "stem": "drum",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 55.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.16,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Dry drum machine stays near the front wall for punch and rhythmic clarity.",
+      "_repairs": []
+    },
+    {
+      "stem": "bass",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 50.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.15,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Low-frequency bass is kept static and forward as a stable groove foundation.",
+      "_repairs": []
+    },
+    {
+      "stem": "percussion",
+      "role": "bed",
+      "layer": "mixed",
+      "base": {
+        "az": 68.0,
+        "el": 6.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.22,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Percussion sits a little wider and higher than the kit to add polish and sparkle without pulling focus.",
+      "_repairs": []
+    },
+    {
+      "stem": "piano",
+      "role": "bed",
+      "layer": "mixed",
+      "base": {
+        "az": 70.0,
+        "el": 8.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.3,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Rhodes sits in the front-side field to support harmony with warmth while leaving the centre to the vocal.",
+      "_repairs": []
+    },
+    {
+      "stem": "synth",
+      "role": "object",
+      "layer": "upper",
+      "base": {
+        "az": 84.0,
+        "el": 28.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "helix",
+        "period_bars": 8.0,
+        "phase": 0.125,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 10.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.44,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "bridge": "static",
+          "chorus": "helix",
+          "intro": "static",
+          "outro": "static",
+          "pre-chorus": "arc",
+          "verse": "static"
+        }
+      },
+      "why": "Sustained synth strings open upward and widen in the lift sections, adding the emotional halo around the mix.",
+      "_repairs": []
+    },
+    {
+      "stem": "guitar",
+      "role": "object",
+      "layer": "mixed",
+      "base": {
+        "az": -72.0,
+        "el": 12.0,
+        "dist": 0.92
+      },
+      "traj": {
+        "type": "arc",
+        "period_bars": 4.0,
+        "phase": 0.2,
+        "direction": 1,
+        "d_az": 14.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 0.9,
+      "rev_send": 0.24,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {
+          "intro": "arc"
+        }
+      },
+      "why": "The brief intro guitar gets a gentle side-to-side motion to mark the opening gesture without overstating its small role.",
+      "_repairs": []
+    }
+  ],
+  "reverb_amount": 0.3
+}

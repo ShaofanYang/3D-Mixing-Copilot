@@ -1,0 +1,41 @@
+{
+  "source_section": "Curated Suno v5.5 Prompts",
+  "prompts": [
+    {
+      "index": 2,
+      "prompt": "A Inviting and Optimistic Contemporary R&B-Pop-R&B journey, opening with Drum machine and Electric bass, joined by Electric piano (Rhodes), Percussion, Synthesized strings, building through intro-pre-chorus-chorus-bridge, with Smooth, soulful, expressive male vocals with a warm tone vocals soaring through the mix, at smooth and flowing pace (98 BPM), wrapped in Clean, and dry drum machine processing and Polished digital mix.",
+	  "content": "MovingIntoSomething",
+	  "style": "Contemporary R&B-Pop-R&B",
+    },
+	{
+      "index": 3,
+      "prompt": "A Empathetic and Melancholic Acoustic Ballad-Country Pop journey, opening with Acoustic Guitar and Bass Guitar, joined by Drums, Electric Guitar, Piano, building through intro-pre-chorus-chorus-bridge, with Soulful, expressive, clear female vocals with a warm mid-range tone. vocals soaring through the mix, at slow and atmospheric pace (74 BPM), and wrapped in Balanced stereo imaging and Clean vocal processing.",
+	  "content": "CarryYouKindly",
+	  "style": "Acoustic Ballad-Country Pop",
+    },
+	{
+      "index": 5,
+      "prompt": "A Confident and Energetic Blues Rock-Classic Rock journey, opening with Backing Vocals and Drum Kit, joined by Electric Bass, Electric Guitar (Clean/Overdriven), Tambourine, building through intro-bridge-outro-verse 1, with Soulful, energetic, high-register male vocals with a classic rock texture. vocals soaring through the mix, at intense and driving pace (150 BPM), and wrapped in Clean-boosted guitar tone and Compressed vocals.",
+	  "content": "KickWide",
+	  "style": "Blues Rock-Classic Rock",
+    },
+	{
+      "index": 6,
+      "prompt": "A Expressive and Intimate Acoustic Singer-Songwriter-Contemporary Folk journey, opening with Spanish Acoustic Guitar and Vocal, joined by Cajón, Fret noise, Fretboard percussion, building through intro-bridge-outro-verse 1, with Soulful, melismatic, expressive, female vocal with a rich vibrato vocals soaring through the mix, at smooth and flowing pace (105 BPM), wrapped in Dry, and close-mic capture and Minimalist mixing.",
+	  "content": "LeavetheWindowOpen",
+	  "style": "Acoustic Singer-Songwriter-Contemporary Folk",
+    },
+	{
+      "index": 7,
+      "prompt": "An upbeat and bright dance-pop track, featuring a bright, warm female lead vocal. The backing vocals are arranged in a choral style. Instrumentation includes drums, bass, guitar, piano, violin, saxophone, electronic instruments, synthesizers, and percussion.",
+	  "content": "Brand-NewMorning",
+	  "style": "Dance-pop",
+    },
+	{
+      "index": 8,
+      "prompt": "Country, twangy electric guitar, steel guitar, fiddle, storytelling vocals, 110 BPM, Nashville sound",
+	  "content": "PorchLightBurningLow",
+	  "style": "Country",
+    },
+  ]
+}

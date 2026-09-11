@@ -1,0 +1,355 @@
+{
+  "records": [
+    {
+      "stem": "backing_vocal",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 120.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.46,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "bridge": "static",
+          "chorus": "static",
+          "outro": "static",
+          "pre-chorus": "static",
+          "verse": "static"
+        }
+      },
+      "why": "Choral backing sits behind and slightly above to envelop the choruses without competing with the centered lead.",
+      "_repairs": [
+        "upper_energy_cap"
+      ]
+    },
+    {
+      "stem": "bass",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 55.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.2,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Bass stays as a stable front foundation so the groove remains anchored and punchy.",
+      "_repairs": []
+    },
+    {
+      "stem": "drum",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 58.0,
+        "el": 6.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.18,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Drums are kept near the front with minimal height so the beat hits directly and drives the pop pulse.",
+      "_repairs": []
+    },
+    {
+      "stem": "fx",
+      "role": "bed",
+      "layer": "upper",
+      "base": {
+        "az": 82.0,
+        "el": 28.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.42,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "FX live high and wide at the room edge to add glossy air and transitions around the core mix.",
+      "_repairs": []
+    },
+    {
+      "stem": "percussion",
+      "role": "object",
+      "layer": "lower",
+      "base": {
+        "az": 32.0,
+        "el": 0.0,
+        "dist": 0.72
+      },
+      "traj": {
+        "type": "arc",
+        "period_bars": 4.0,
+        "phase": 0.15,
+        "direction": 1,
+        "d_az": 14.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 0.85,
+      "rev_send": 0.24,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {
+          "chorus": "arc",
+          "pre-chorus": "arc",
+          "verse": "static"
+        }
+      },
+      "why": "Light percussion gets a small front-right sway to add sparkle and momentum without distracting from the hook.",
+      "_repairs": [
+        "upper_energy_cap"
+      ]
+    },
+    {
+      "stem": "synth",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 72.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.34,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "bridge": "static",
+          "chorus": "static",
+          "outro": "static",
+          "pre-chorus": "static",
+          "verse": "static"
+        }
+      },
+      "why": "Sustained synths sit high and wide in front to provide glossy harmonic glue and lift the choruses.",
+      "_repairs": [
+        "upper_energy_cap"
+      ]
+    },
+    {
+      "stem": "vocal",
+      "role": "bed",
+      "layer": "mixed",
+      "base": {
+        "az": 0.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.22,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Lead vocal remains fixed at the center front as the listener’s reference and the song’s emotional focal point.",
+      "_repairs": []
+    },
+    {
+      "stem": "woodwind",
+      "role": "object",
+      "layer": "upper",
+      "base": {
+        "az": -38.0,
+        "el": 30.0,
+        "dist": 0.68
+      },
+      "traj": {
+        "type": "arc",
+        "period_bars": 4.0,
+        "phase": 0.6,
+        "direction": 1,
+        "d_az": 18.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 0.7,
+      "rev_send": 0.3,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "The brief woodwind accent is lifted up and slightly left with a gentle arc so it reads as a bright ornamental hook.",
+      "_repairs": []
+    }
+  ],
+  "reverb_amount": 0.34
+}

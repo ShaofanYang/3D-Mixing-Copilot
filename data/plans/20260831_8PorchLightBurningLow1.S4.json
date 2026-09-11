@@ -1,0 +1,350 @@
+{
+  "records": [
+    {
+      "stem": "vocal",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 0.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.22,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Lead vocal stays fixed dead-ahead as the lyrical reference point for the whole scene.",
+      "_repairs": []
+    },
+    {
+      "stem": "backing_vocal",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 120.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.34,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "chorus": "static",
+          "outro": "static",
+          "verse": "static"
+        }
+      },
+      "why": "Backing vocals sit behind and slightly above to widen choruses without competing with the lead.",
+      "_repairs": [
+        "upper_energy_cap"
+      ]
+    },
+    {
+      "stem": "drum",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 55.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.18,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Drums stay near the front wall for punch and timing clarity in a radio-country groove.",
+      "_repairs": []
+    },
+    {
+      "stem": "bass",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 50.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.16,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Bass is kept front and stable to lock with the kick and anchor the band.",
+      "_repairs": []
+    },
+    {
+      "stem": "guitar",
+      "role": "object",
+      "layer": "mixed",
+      "base": {
+        "az": 32.0,
+        "el": 8.0,
+        "dist": 0.78
+      },
+      "traj": {
+        "type": "arc",
+        "period_bars": 8.0,
+        "phase": 0.1,
+        "direction": 1,
+        "d_az": 18.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 0.9,
+      "rev_send": 0.24,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "bridge": "arc",
+          "chorus": "arc",
+          "intro": "static",
+          "outro": "static",
+          "verse": "static"
+        }
+      },
+      "why": "Main twang guitar sits forward-right as the key hook voice, opening with gentle chorus movement for extra lift.",
+      "_repairs": []
+    },
+    {
+      "stem": "piano",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 68.0,
+        "el": 4.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.26,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Piano is placed wider and a touch deeper to add rhythmic lift without crowding the vocal-guitar lane.",
+      "_repairs": []
+    },
+    {
+      "stem": "synth",
+      "role": "bed",
+      "layer": "upper",
+      "base": {
+        "az": 82.0,
+        "el": 18.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.4,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Atmospheric synth/steel-fiddle color lives high and wide to supply polish and sustained depth around the band.",
+      "_repairs": []
+    },
+    {
+      "stem": "fx",
+      "role": "object",
+      "layer": "upper",
+      "base": {
+        "az": 88.0,
+        "el": 28.0,
+        "dist": 0.9
+      },
+      "traj": {
+        "type": "breathe",
+        "period_bars": 8.0,
+        "phase": 0.35,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.09999999999999998,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 0.8,
+      "rev_send": 0.48,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "intro": "breathe",
+          "outro": "breathe"
+        }
+      },
+      "why": "Sparse intro/outro FX hover high at the edge with slow depth breathing to frame the song without distracting from it.",
+      "_repairs": [
+        "radial_range"
+      ]
+    }
+  ],
+  "reverb_amount": 0.33
+}

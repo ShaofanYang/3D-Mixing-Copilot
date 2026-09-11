@@ -1,0 +1,145 @@
+{
+  "description": "The 17 mixing-knowledge clauses of the 3D-Copilot planning prompt (guided arm). The knowledge-free arm (S2) deletes exactly these spans, together with the semantic repairs, and keeps everything else.",
+  "placeholders": {
+    "lf_threshold": 0.5
+  },
+  "note": "text = the span as it appears in the planning system prompt, with its bullet marker and indentation removed and {lf_threshold} filled in; titles and themes are editorial.",
+  "clauses": [
+    {
+      "id": 1,
+      "title": "Primitive tendencies",
+      "theme": "Motion",
+      "enforced_in_code": false,
+      "where": "RULES bullet",
+      "text": "Primitive tendencies: static is the safe default; reserve flyby for\ntransient events; use drift sparingly."
+    },
+    {
+      "id": 2,
+      "title": "Drift ranges",
+      "theme": "Motion",
+      "enforced_in_code": false,
+      "where": "RULES bullet",
+      "text": "For drift, f_r 0.05..0.3 Hz reads as slow and musical, and sigma 10..30\ndegrees is subtle."
+    },
+    {
+      "id": 3,
+      "title": "Motion follows the arrangement",
+      "theme": "Motion",
+      "enforced_in_code": false,
+      "where": "Sentences closing the definition of sync.section_map",
+      "text": "Use this to let the motion\nfollow the arrangement: a pad that sits still in the verse\nand opens up in the chorus is far more musical than one\nthat orbits for the whole song."
+    },
+    {
+      "id": 4,
+      "title": "Metre-locked periods",
+      "theme": "Motion",
+      "enforced_in_code": false,
+      "where": "Sentence inside the rule “Motion is measured in BARS, never seconds”",
+      "text": "period_bars must be a power\nof two (2, 4, 8, 16) so motion locks to the metre."
+    },
+    {
+      "id": 5,
+      "title": "Low frequencies stay in the bed",
+      "theme": "Source roles",
+      "enforced_in_code": true,
+      "where": "RULES bullet",
+      "text": "Any stem whose lf_ratio exceeds 0.5 must be role \"bed\", and so\ncannot move: low-frequency content is poorly localized and its motion is\nheard only as level modulation. The lf_ratio of every stem is given in\nthe stem list below -- read it, do not guess from the instrument name."
+    },
+    {
+      "id": 6,
+      "title": "The lead vocal fixes the front",
+      "theme": "Source roles",
+      "enforced_in_code": true,
+      "where": "RULES bullet",
+      "text": "The lead vocal (\"vocal\") must be role \"bed\" with azimuth 0 and\nelevation 0. It is the listener's reference for where the front of the\nscene is: if it moves or leaves the centre, the whole scene turns with\nit. This one is enforced after you answer, so emit it that way and\nspend the object budget elsewhere. Backing vocals are not covered."
+    },
+    {
+      "id": 7,
+      "title": "The lead vocal sits on the L/R pair",
+      "theme": "Source roles",
+      "enforced_in_code": true,
+      "where": "RULES bullet",
+      "text": "The lead vocal goes on the L/R pair itself: give it \"dist\" 1.0 so its\ntwo channels land exactly on the left and right loudspeakers. A\nsmaller value pulls it back into the room and the renderer smears it\nbetween the front pair and the surrounds, which makes the one stem the\nwhole scene is oriented against the least sharply placed thing in it.\nAlso enforced after you answer."
+    },
+    {
+      "id": 8,
+      "title": "A bed reads as the room",
+      "theme": "Stereo pairs",
+      "enforced_in_code": true,
+      "where": "RULES bullet",
+      "text": "A \"bed\" stem is exported as a stereo pair placed hard-left and\nhard-right (x=0 and x=1), taking only depth and height from its\nanchor, so it reads as the room rather than as one point. That is\nwhat a bed is for; keep \"split_lr\" true."
+    },
+    {
+      "id": 9,
+      "title": "An object keeps its width (mid/side)",
+      "theme": "Stereo pairs",
+      "enforced_in_code": true,
+      "where": "RULES bullet",
+      "text": "An \"object\" stem is decomposed into mid and side: the mid follows the\ntrajectory and the side carries its stereo width, which is how a\nstereo source stays wide while it moves. Folding it to one channel\nthrows that width away and nothing downstream can put it back. Keep\n\"split_lr\" true; both of these are enforced after you answer."
+    },
+    {
+      "id": 10,
+      "title": "Bed distance",
+      "theme": "Stereo pairs",
+      "enforced_in_code": false,
+      "where": "RULES bullet",
+      "text": "\"dist\" for a bed stem is how far out it sits: 1.0 puts it exactly on\nthe loudspeaker at that angle, smaller values pull it into the room\nand the renderer spreads it over neighbouring speakers. A bed is the\nroom, so 1.0 is the usual choice; go lower only when you want it to\nread as closer than the walls."
+    },
+    {
+      "id": 11,
+      "title": "Upper layer vs. motion",
+      "theme": "Source roles",
+      "enforced_in_code": false,
+      "where": "RULES bullet",
+      "text": "Sustained wide-band material (pads, strings) is a good candidate for\nthe upper layer; transient decorative material is a good candidate for\nmotion."
+    },
+    {
+      "id": 12,
+      "title": "The diffuse amount errs dry",
+      "theme": "Diffuse field",
+      "enforced_in_code": false,
+      "where": "Sentences inside the rule defining reverb_amount",
+      "text": "Decide it from the room the prompt implies\nand stay on the dry side of it: ~0.18 for a dry, close, in-your-face\nmix, ~0.35 for a normal pop room, ~0.6 for a cathedral or stadium. It\nsets how far back the whole scene sits; per-stem \"rev_send\" only sets\nthe relative depth within it. Every stem feeds the same diffuse bed, so\nthe sends accumulate: a scene that reads as \"very wet\" stem by stem\ncomes back washed out and smeared. Go above 0.65 only when the prompt\nnames a large reverberant space outright."
+    },
+    {
+      "id": 13,
+      "title": "Depth comes from azimuth",
+      "theme": "Room layout",
+      "enforced_in_code": false,
+      "where": "RULES bullet",
+      "text": "The renderer's room is x 0 = left wall, 1 = right wall; y 0 = front\nwall, 1 = rear wall; z 0 = listener plane, 1 = ceiling. A stereo pair\n--- which is what a bed is, and what an object's side is --- always\nspans the full width, so its anchor buys DEPTH and height and nothing\nelse, and at dist 1.0 the azimuth alone decides that depth:\n    |az|   0..45   50     60     70     80     90     110    120   135+\n    y      0.00    0.08   0.21   0.32   0.41   0.50   0.68   0.79  1.00\n(at elevation 0; raising a stem pulls its y back towards 0.5). y below\n0.5 is in front of the listener, above 0.5 behind. Read the first\ncolumn: EVERY |az| under 45 collapses onto the front wall, so anchors\nthat look well spread out on paper can all land on the same line."
+    },
+    {
+      "id": 14,
+      "title": "Backing vocals behind",
+      "theme": "Room layout",
+      "enforced_in_code": false,
+      "where": "RULES bullet",
+      "text": "Backing vocals (\"backing_vocal\") sit BEHIND the listener: |az| beyond\n90, 110..135 being the usual choice, whether the stem ends up a bed or\nan object whose side pair is placed. Harmony heard from behind widens\nthe scene and leaves the front to the lead it supports; in front it\nlands on the same line as that lead and the two blur into one thick\nsource."
+    },
+    {
+      "id": 15,
+      "title": "Everything else in front",
+      "theme": "Room layout",
+      "enforced_in_code": false,
+      "where": "RULES bullet",
+      "text": "Everything else static --- every other bed, and the side pair of every\nstatic object --- stays in FRONT: |az| below 90, which is y below 0.5\nat any dist. Backing vocals are the only class that goes behind; send\nanything else back there as well and the whole scene slides off the\nfront of the room, leaving the listener inside the mix rather than in\nfront of it."
+    },
+    {
+      "id": 16,
+      "title": "Spread the front in depth",
+      "theme": "Room layout",
+      "enforced_in_code": false,
+      "where": "RULES bullet",
+      "text": "Those front stems must not all take the same depth. Two knobs reach y:\nthe azimuth band 45..90 at dist 1.0, which is the one to use for a bed\n(a bed belongs on the room boundary, so keep its dist at 1.0), and dist\nbelow 1.0, which is how a static object's own anchor sets the depth its\nside pair inherits. az 0 with dist 1.0 puts a pair exactly on the L and\nR loudspeakers, and a scene where every bed is emitted that way stacks\nthe whole static layer on that one line, its depth contrast gone before\nthe renderer ever sees it. The lead vocal is the one stem that belongs\nthere; spread the rest across y 0.1..0.45 by what they are: rhythm\nfoundation (drum, percussion, bass) nearest the front wall, |az| 50..60;\nharmonic and comping material (piano, guitar, synth) |az| 60..75;\nsustained and textural material (string, brass, woodwind, fx) furthest\nout at |az| 75..88, where the pair reaches the listener's own line and\nwraps around them."
+    },
+    {
+      "id": 17,
+      "title": "Restrained, contrasting sends",
+      "theme": "Diffuse field",
+      "enforced_in_code": false,
+      "where": "RULES bullet",
+      "text": "\"rev_send\" is per-stem and still restrained: leads, drums and transient\nmaterial 0.15..0.3; pads, strings and textural material 0.35..0.55;\nreserve above 0.7 for a stem that is meant to sit at the back of the\nroom. Do not give every stem the same value --- the point of this field\nis the depth contrast between them."
+    }
+  ]
+}

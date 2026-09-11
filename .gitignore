@@ -5,3 +5,9 @@
 */**/.pytest_cache
 .claude
 
+# Full-resolution WAV masters are published as assets of the GitHub release
+# "audio-v1", not committed: the 7.1.4 files exceed GitHub's 100 MB file limit.
+/stereo/*.wav
+/binaural/*.wav
+/7.1.4/*.wav
+

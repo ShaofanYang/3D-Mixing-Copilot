@@ -1,0 +1,316 @@
+{
+  "records": [
+    {
+      "stem": "backing_vocal",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 120.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.42,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "bridge": "static",
+          "chorus": "static",
+          "outro": "static",
+          "pre-chorus": "static",
+          "verse": "static"
+        }
+      },
+      "why": "Backing vocals sit high and behind to widen the choruses and leave the lead vocal clear at the front.",
+      "_repairs": [
+        "upper_energy_cap"
+      ]
+    },
+    {
+      "stem": "bass",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 55.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.16,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Bass stays as a dry front-bed foundation so the groove feels solid and anchored.",
+      "_repairs": []
+    },
+    {
+      "stem": "drum",
+      "role": "bed",
+      "layer": "lower",
+      "base": {
+        "az": 58.0,
+        "el": 6.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.18,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Drums live near the front wall with minimal height to keep the bar-band drive punchy and direct.",
+      "_repairs": []
+    },
+    {
+      "stem": "fx",
+      "role": "object",
+      "layer": "upper",
+      "base": {
+        "az": 0.0,
+        "el": 20.25,
+        "dist": 0.88
+      },
+      "traj": {
+        "type": "arc",
+        "period_bars": 8.0,
+        "phase": 0.2,
+        "direction": 1,
+        "d_az": 18.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 0.9,
+      "rev_send": 0.34,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "chorus": "arc",
+          "intro": "arc",
+          "pre-chorus": "arc",
+          "verse": "static"
+        }
+      },
+      "why": "FX gets gentle upper-side motion to add excitement around transitions without distracting from the song core.",
+      "_repairs": [
+        "reseed_greedy_maxmin"
+      ]
+    },
+    {
+      "stem": "guitar",
+      "role": "object",
+      "layer": "mixed",
+      "base": {
+        "az": -169.968,
+        "el": 3.491,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "arc",
+        "period_bars": 8.0,
+        "phase": 0.1,
+        "direction": 1,
+        "d_az": 14.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 0.85,
+      "rev_send": 0.24,
+      "sync": {
+        "anchor": "section",
+        "section_map": {
+          "bridge": "arc",
+          "chorus": "arc",
+          "intro": "static",
+          "outro": "arc",
+          "pre-chorus": "arc",
+          "verse": "static"
+        }
+      },
+      "why": "Guitar stays front-side as the main hook carrier, opening wider in bigger sections to lift the anthem feel.",
+      "_repairs": [
+        "reseed_greedy_maxmin"
+      ]
+    },
+    {
+      "stem": "synth",
+      "role": "bed",
+      "layer": "upper",
+      "base": {
+        "az": 78.0,
+        "el": 32.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.38,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Synth sits high and outward as a textural halo so it adds size without competing with vocal and guitar.",
+      "_repairs": []
+    },
+    {
+      "stem": "vocal",
+      "role": "bed",
+      "layer": "mixed",
+      "base": {
+        "az": 0.0,
+        "el": 0.0,
+        "dist": 1.0
+      },
+      "traj": {
+        "type": "static",
+        "period_bars": 8.0,
+        "phase": 0.0,
+        "direction": 1,
+        "d_az": 0.0,
+        "d_el": 0.0,
+        "d_r": 0.0,
+        "kappa": 1.0,
+        "p1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f_r": 0.1,
+        "sigma": 0.0
+      },
+      "split_lr": true,
+      "width": 1.0,
+      "rev_send": 0.2,
+      "sync": {
+        "anchor": "downbeat",
+        "section_map": {}
+      },
+      "why": "Lead vocal stays fixed dead-ahead on the speaker line so the whole rock scene orients around its soaring delivery.",
+      "_repairs": []
+    }
+  ],
+  "reverb_amount": 0.33
+}

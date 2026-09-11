@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-Copilot · Audio Demo</title>
+<meta name="description" content="Audio demo of 3D-Copilot, knowledge-driven and interpretable automated spatial object music mixing: stereo vs. binaural comparisons, 7.1.4 masters for download, the 17 mixing-knowledge clauses and the plan schema.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23256abf'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">3D-Copilot</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#contributions">Overview</a>
+      <a href="#listen">Listen</a>
+      <a href="#immersive">7.1.4</a>
+      <a href="#knowledge">Knowledge</a>
+      <a href="#schema">Schema</a>
+      <a href="https://github.com/ShaofanYang/3D-Copilot">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Audio demo · submitted to ICASSP 2027</p>
+    <h1>3D-Copilot: Knowledge-Driven and Interpretable Automated Spatial Object Music Mixing</h1>
+    <p class="authors">Shaofan Yang, Kai Li and Ruochen Wang</p>
+    <p class="affil">Dolby Laboratories</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2a1 1 0 0 0 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8z"/></svg>Listen to the demos</a>
+      <a class="btn" href="#immersive"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>7.1.4 masters</a>
+      <a class="btn" href="#knowledge">17 knowledge clauses</a>
+      <a class="btn" href="#schema">Plan schema</a>
+    </div>
+    <div class="abstract">
+      <h2>Abstract</h2>
+      <p>Object-based immersive formats reward a mix that places and moves every stem, yet automatic mixing and upmixing return signals whose spatial decisions can be neither read nor amended. 3D-Copilot returns a plan instead: a large language model (LLM) writes one typed record per stem under encoded mixing knowledge, and a deterministic validator repairs it, logs why, and re-checks every engineer's edit without calling the model. Motion uses ten bar-synchronous trajectory primitives whose closed-form angular-speed bounds decide feasibility before rendering and invert into the smallest feasible period. In a 7.1.4 listening test (15 listeners, 6 excerpts), the plan outscored the stereo original and an external stereo-to-3D upmixer, whereas deleting only the knowledge dropped the same planner 13 points below stereo. No LLM plan needed a speed repair; the bounds instead caught 287 of 684 scripted edits. A rule planner given the same knowledge matched the threshold decisions but not the arrangement-following ones.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contributions">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Overview</span>
+      <h2>The plan is the interface</h2>
+      <p>Everything before the plan is written once by the LLM; everything after it is deterministic. The record an engineer reads is the record the renderer consumes, and an engineer's edit re-enters the same validator that checked the model's own output.</p>
+    </div>
+    <ol class="pipeline">
+      <li><b>Text-to-music</b>Suno v5.5 returns the song as a stereo mix and as stems.</li>
+      <li><b>Structure &amp; stem features</b>Tempo, bar position, sections; per stem the energy below 120&nbsp;Hz, onsets per bar, duty cycle, active sections.</li>
+      <li class="key"><b>LLM planner</b>Two calls, an analysis and then the plan, under 17 mixing-knowledge clauses.</li>
+      <li class="key"><b>Plan</b>One typed record per stem: role, layer, anchor, one of ten motion primitives, width, send, section overrides, rationale.</li>
+      <li class="key"><b>Validator</b>Schema and ranges, closed-form speed bounds, separation, upper-layer cap; every repair is logged.</li>
+      <li><b>Render</b>ADM / <code>.prm</code> export, Dolby Atmos renderer, 7.1.4.</li>
+    </ol>
+    <p class="loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4"/></svg><span>An engineer's edit re-enters the validator without a model call: 0.14&nbsp;s median over 684 scripted edits.</span></p>
+
+    <h3 class="sub">Main contributions</h3>
+    <div class="contrib">
+      <article class="card">
+        <span class="tag">i</span>
+        <h3>The plan as the interface</h3>
+        <p>Mixing knowledge is supplied at inference time rather than trained into weights; a deterministic validator repairs the plan and logs every repair; an engineer's edits re-enter the same validator without a model call.</p>
+        <p>Ten bar-synchronous motion primitives carry closed-form angular-speed bounds that decide feasibility before rendering and invert into the repair: no LLM plan needed one, while 287 of 684 scripted edits did.</p>
+      </article>
+      <article class="card">
+        <span class="tag">ii</span>
+        <h3>The knowledge is the margin</h3>
+        <p>In a 7.1.4 listening test (15 listeners, 6 excerpts) the knowledge-driven plan outscores both the stereo original and an external stereo-to-3D upmixer.</p>
+        <p>The same planner deprived of only the 17 clauses (and the semantic repairs) falls below stereo: the knowledge is worth 13.3 to 19.8 points on every rated attribute.</p>
+      </article>
+      <article class="card">
+        <span class="tag">iii</span>
+        <h3>Ablations on the plans</h3>
+        <p>A rule planner holding the same knowledge reproduces the threshold decisions but not the arrangement-following ones. Two LLM families (GPT-5.4, Claude Opus&nbsp;5) obey the knowledge identically: the representation, not the model, is portable.</p>
+        <p>A diffuse bed drawn from one plate tank with a single coherence control, measured at the ears through a binaural fold-down.</p>
+      </article>
+    </div>
+
+    <h3 class="sub">Listening test (paper, Table 2)</h3>
+    <div class="table-scroll results">
+      <table class="tbl">
+        <thead><tr><th>System</th><th class="r">Preference</th><th class="r">Immersion</th><th class="r">Timbre</th></tr></thead>
+        <tbody>
+          <tr><td>S2 knowledge-free</td><td class="r">−13.0</td><td class="r">−9.3</td><td class="r">−8.0</td></tr>
+          <tr><td>S3 stereo-copy bed</td><td class="r">+6.5</td><td class="r">+6.4</td><td class="r">+4.6</td></tr>
+          <tr class="emph"><td>S4 proposed</td><td class="r">+6.8</td><td class="r">+7.0</td><td class="r">+5.2</td></tr>
+          <tr><td>S5 external upmixer</td><td class="r">+1.2</td><td class="r">+0.9</td><td class="r">−9.6</td></tr>
+          <tr class="group"><td>S4 − S2 (knowledge)</td><td class="r">+19.8</td><td class="r">+16.3</td><td class="r">+13.3</td></tr>
+          <tr><td>S4 − S5 (external)</td><td class="r">+5.6</td><td class="r">+6.1</td><td class="r">+14.8</td></tr>
+          <tr><td>S3 − S5</td><td class="r">+5.3</td><td class="r">+5.5</td><td class="r">+14.2</td></tr>
+          <tr><td>S4 − S3 (decorrelation)</td><td class="r">+0.3</td><td class="r">+0.6</td><td class="r">+0.6</td></tr>
+        </tbody>
+        <caption>Δ against the labelled stereo anchor S1 (fixed at 80), mean over 15 listeners, 7.1.4 loudspeakers; lower block: paired differences. Not significant: S5 on preference and immersion (p ≥ 0.11) and every S4 − S3 entry (Holm p ≥ 0.65); every other entry p ≤ 0.013. S2 deletes the 17 clauses and the semantic repairs; S3 replaces the decorrelated bed by a stereo reverberator copied side-wise; S5 is an external stereo-to-3D upmixer.</caption>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="listen">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">1 · Listen</span>
+      <h2>Original stereo vs. binaural render of the 7.1.4 mix</h2>
+      <p>Six songs generated with Suno v5.5. For each, switch between the <b>original stereo</b> and a <b>binaural rendering</b> of the proposed system's 7.1.4 mix (S4). Both versions play in lockstep, so switching keeps your place in the song.</p>
+    </div>
+    <div class="note">
+      <p><b>Use headphones.</b> The binaural version renders every channel of the 12-channel S4 mix as a static virtual loudspeaker through the Neumann KU&nbsp;100 HRIRs of TH Köln (Lebedev grid, 2354 directions, 48&nbsp;kHz; Bernschütz, AIA-DAGA 2013): a non-individual dummy head, without head tracking. The web versions are 320&nbsp;kbit/s MP3s matched in integrated loudness (BS.1770-4, about −18&nbsp;LUFS); lossless WAVs are linked under each song. The paper's listening test used 25–30&nbsp;s excerpts over 7.1.4 loudspeakers, not this binaural rendering.</p>
+    </div>
+    <p class="keys">While a song plays, press <kbd>1</kbd> for stereo and <kbd>2</kbd> for binaural. The waveform under each player is its seek bar: click or drag, or use the arrow keys.</p>
+    <div class="songs" id="songs"></div>
+    <noscript><p>The players need JavaScript. The audio files are in the <a href="audio/">audio</a> folder and on the <a href="https://github.com/ShaofanYang/3D-Copilot/releases/tag/audio-v1">release page</a>.</p></noscript>
+  </div>
+</section>
+
+<section class="section" id="immersive">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">2 · 7.1.4</span>
+      <h2>The 7.1.4 masters behind the binaural renders</h2>
+      <p>The full-length S4 mixes as rendered for a 7.1.4 loudspeaker layout (ITU-R BS.2051 System&nbsp;J), for listeners with a matching room. Browsers cannot play twelve channels, so the files are offered for download (<span id="mc-total">six files</span> in total) and their channel activity is drawn below.</p>
+    </div>
+    <dl class="specs">
+      <div class="card spec"><dt>Format</dt><dd>WAV, 12 channels, 48&nbsp;kHz, 24-bit PCM, full length.</dd></div>
+      <div class="card spec"><dt>Channel order</dt><dd><code>L R C LFE Ls Rs Lrs Rrs Ltf Rtf Ltr Rtr</code><br><span class="small muted">Plain PCM header without a channel mask: map the channels by index.</span></dd></div>
+      <div class="card spec"><dt>LFE</dt><dd id="mc-lfe">See the channel activity below.</dd></div>
+      <div class="card spec"><dt>Level</dt><dd><span id="mc-level">About −18&nbsp;LUFS</span> integrated (BS.1770-4 over eleven channels, side surrounds weighted +1.5&nbsp;dB).</dd></div>
+      <div class="card spec"><dt>System</dt><dd>S4: GPT-5.4 plan under the 17 clauses, validated, with the decorrelated diffuse bed (γ&nbsp;=&nbsp;0); exported as a Dolby Atmos master and rendered to 7.1.4 by the Dolby Atmos renderer.</dd></div>
+    </dl>
+
+    <div class="card viewer" id="viewer" aria-label="7.1.4 channel activity"></div>
+
+    <h3 class="sub">Downloads</h3>
+    <div id="downloads"></div>
+    <p class="small muted" style="margin-top:12px">The WAVs are assets of the GitHub release <a data-release href="https://github.com/ShaofanYang/3D-Copilot/releases/tag/audio-v1">audio-v1</a>. To fetch all eighteen at once with the GitHub CLI:</p>
+    <pre class="cmd"><code>gh release download audio-v1 -R ShaofanYang/3D-Copilot</code></pre>
+    <details class="more">
+      <summary>Channel layout and nominal loudspeaker directions</summary>
+      <div class="table-scroll">
+        <table class="tbl channel-table">
+          <thead><tr><th class="r">#</th><th>Label</th><th>Loudspeaker</th><th>Nominal direction</th></tr></thead>
+          <tbody>
+            <tr><td class="r">1</td><td>L</td><td>Left</td><td>30° left</td></tr>
+            <tr><td class="r">2</td><td>R</td><td>Right</td><td>30° right</td></tr>
+            <tr><td class="r">3</td><td>C</td><td>Centre</td><td>0°</td></tr>
+            <tr><td class="r">4</td><td>LFE</td><td>Low-frequency effects</td><td>— (silent in these mixes)</td></tr>
+            <tr><td class="r">5</td><td>Ls</td><td>Left side surround</td><td>90° left</td></tr>
+            <tr><td class="r">6</td><td>Rs</td><td>Right side surround</td><td>90° right</td></tr>
+            <tr><td class="r">7</td><td>Lrs</td><td>Left rear surround</td><td>135° left</td></tr>
+            <tr><td class="r">8</td><td>Rrs</td><td>Right rear surround</td><td>135° right</td></tr>
+            <tr><td class="r">9</td><td>Ltf</td><td>Left top front</td><td>45° left, elevated</td></tr>
+            <tr><td class="r">10</td><td>Rtf</td><td>Right top front</td><td>45° right, elevated</td></tr>
+            <tr><td class="r">11</td><td>Ltr</td><td>Left top rear</td><td>135° left, elevated</td></tr>
+            <tr><td class="r">12</td><td>Rtr</td><td>Right top rear</td><td>135° right, elevated</td></tr>
+          </tbody>
+          <caption>Azimuths of BS.2051 System J (M±030, M±090, M±135, U±045, U±135); follow your room's own calibration.</caption>
+        </table>
+      </div>
+    </details>
+    <details class="more">
+      <summary>SHA-256 checksums</summary>
+      <pre class="hashes" id="hashes"></pre>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="knowledge">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">3 · Knowledge</span>
+      <h2>The 17 mixing-knowledge clauses</h2>
+      <p>Mixing knowledge is encoded in three coordinated forms. The clauses below <em>state</em> it; typed record fields make each decision <em>expressible</em>; the validator <em>enforces</em> what must hold whatever the model answered.</p>
+    </div>
+    <div class="forms">
+      <div class="card">
+        <h3><em>State</em> · 17 prompt clauses</h3>
+        <p>Instrument-to-treatment mappings, front/back zoning and depth, arrangement-following motion, metre-locked periods and restrained diffuse amounts, written into the planning prompt.</p>
+      </div>
+      <div class="card">
+        <h3><em>Express</em> · typed fields</h3>
+        <p>Role, layer, anchor, one of ten motion primitives with its parameters, width, send, per-section overrides and a rationale, constrained by the <a href="#schema">plan schema</a>.</p>
+      </div>
+      <div class="card">
+        <h3><em>Enforce</em> · the validator</h3>
+        <ul>
+          <li>schema and parameter ranges;</li>
+          <li>angular speed ω ≤ 90°/s through the closed-form bounds;</li>
+          <li>at least 25° between simultaneously active objects;</li>
+          <li>upper-layer energy cap of 0.35;</li>
+          <li>semantic repairs: lead vocal and low-frequency stems pinned.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">
+      <p><b>The ablation.</b> The knowledge-free planner (S2) deletes exactly these 17 spans from the planning prompt, together with the semantic repairs, and keeps everything else: coordinate conventions, primitive definitions and parameters, field semantics, the schema, the object budget (N<sub>obj</sub>&nbsp;=&nbsp;5) and the separation (Δ<sub>min</sub>&nbsp;=&nbsp;25°). It can write every plan the proposed system can, and is not told which. Deleting the clauses costs 13.3–19.8 points on every rated attribute. Before any repair the guided plans assign the final roles in 276 of 276 records, the knowledge-free ones in 44.9%, and restoring the semantic repairs without the clauses recovers only 70.7%: most of the knowledge lives in the clauses.</p>
+    </div>
+    <p class="theme-index" style="margin-top:22px"><b>Motion</b> 1–4 · <b>Source roles</b> 5–7, 11 · <b>Stereo pairs</b> 8–10 · <b>Diffuse field</b> 12, 17 · <b>Room layout</b> 13–16. Text as it appears in the planning prompt, with <code>lf_threshold</code> filled in (0.5); titles and themes are ours. Also available as <a href="data/knowledge_clauses.json">JSON</a>.</p>
+    <ol class="clauses">
+    <li class="clause" id="k1">
+      <div class="clause-head"><span class="clause-num">1</span><h4>Primitive tendencies</h4><span class="chip">Motion</span></div>
+      <pre class="clause-text">Primitive tendencies: static is the safe default; reserve flyby for transient events; use drift sparingly.</pre>
+    </li>
+    <li class="clause" id="k2">
+      <div class="clause-head"><span class="clause-num">2</span><h4>Drift ranges</h4><span class="chip">Motion</span></div>
+      <pre class="clause-text">For drift, f_r 0.05..0.3 Hz reads as slow and musical, and sigma 10..30 degrees is subtle.</pre>
+    </li>
+    <li class="clause" id="k3">
+      <div class="clause-head"><span class="clause-num">3</span><h4>Motion follows the arrangement</h4><span class="chip">Motion</span></div>
+      <pre class="clause-text">Use this to let the motion follow the arrangement: a pad that sits still in the verse and opens up in the chorus is far more musical than one that orbits for the whole song.</pre>
+      <p class="clause-where">Sentences closing the definition of sync.section_map</p>
+    </li>
+    <li class="clause" id="k4">
+      <div class="clause-head"><span class="clause-num">4</span><h4>Metre-locked periods</h4><span class="chip">Motion</span></div>
+      <pre class="clause-text">period_bars must be a power of two (2, 4, 8, 16) so motion locks to the metre.</pre>
+      <p class="clause-where">Sentence inside the rule “Motion is measured in BARS, never seconds”</p>
+    </li>
+    <li class="clause" id="k5">
+      <div class="clause-head"><span class="clause-num">5</span><h4>Low frequencies stay in the bed</h4><span class="chip">Source roles</span><span class="chip chip-enforced" title="The pipeline enforces this whatever the model answers (semantic repair).">also enforced in code</span></div>
+      <pre class="clause-text">Any stem whose lf_ratio exceeds 0.5 must be role &quot;bed&quot;, and so cannot move: low-frequency content is poorly localized and its motion is heard only as level modulation. The lf_ratio of every stem is given in the stem list below -- read it, do not guess from the instrument name.</pre>
+    </li>
+    <li class="clause" id="k6">
+      <div class="clause-head"><span class="clause-num">6</span><h4>The lead vocal fixes the front</h4><span class="chip">Source roles</span><span class="chip chip-enforced" title="The pipeline enforces this whatever the model answers (semantic repair).">also enforced in code</span></div>
+      <pre class="clause-text">The lead vocal (&quot;vocal&quot;) must be role &quot;bed&quot; with azimuth 0 and elevation 0. It is the listener&#x27;s reference for where the front of the scene is: if it moves or leaves the centre, the whole scene turns with it. This one is enforced after you answer, so emit it that way and spend the object budget elsewhere. Backing vocals are not covered.</pre>
+    </li>
+    <li class="clause" id="k7">
+      <div class="clause-head"><span class="clause-num">7</span><h4>The lead vocal sits on the L/R pair</h4><span class="chip">Source roles</span><span class="chip chip-enforced" title="The pipeline enforces this whatever the model answers (semantic repair).">also enforced in code</span></div>
+      <pre class="clause-text">The lead vocal goes on the L/R pair itself: give it &quot;dist&quot; 1.0 so its two channels land exactly on the left and right loudspeakers. A smaller value pulls it back into the room and the renderer smears it between the front pair and the surrounds, which makes the one stem the whole scene is oriented against the least sharply placed thing in it. Also enforced after you answer.</pre>
+    </li>
+    <li class="clause" id="k8">
+      <div class="clause-head"><span class="clause-num">8</span><h4>A bed reads as the room</h4><span class="chip">Stereo pairs</span><span class="chip chip-enforced" title="The pipeline enforces this whatever the model answers (semantic repair).">also enforced in code</span></div>
+      <pre class="clause-text">A &quot;bed&quot; stem is exported as a stereo pair placed hard-left and hard-right (x=0 and x=1), taking only depth and height from its anchor, so it reads as the room rather than as one point. That is what a bed is for; keep &quot;split_lr&quot; true.</pre>
+    </li>
+    <li class="clause" id="k9">
+      <div class="clause-head"><span class="clause-num">9</span><h4>An object keeps its width (mid/side)</h4><span class="chip">Stereo pairs</span><span class="chip chip-enforced" title="The pipeline enforces this whatever the model answers (semantic repair).">also enforced in code</span></div>
+      <pre class="clause-text">An &quot;object&quot; stem is decomposed into mid and side: the mid follows the trajectory and the side carries its stereo width, which is how a stereo source stays wide while it moves. Folding it to one channel throws that width away and nothing downstream can put it back. Keep &quot;split_lr&quot; true; both of these are enforced after you answer.</pre>
+    </li>
+    <li class="clause" id="k10">
+      <div class="clause-head"><span class="clause-num">10</span><h4>Bed distance</h4><span class="chip">Stereo pairs</span></div>
+      <pre class="clause-text">&quot;dist&quot; for a bed stem is how far out it sits: 1.0 puts it exactly on the loudspeaker at that angle, smaller values pull it into the room and the renderer spreads it over neighbouring speakers. A bed is the room, so 1.0 is the usual choice; go lower only when you want it to read as closer than the walls.</pre>
+    </li>
+    <li class="clause" id="k11">
+      <div class="clause-head"><span class="clause-num">11</span><h4>Upper layer vs. motion</h4><span class="chip">Source roles</span></div>
+      <pre class="clause-text">Sustained wide-band material (pads, strings) is a good candidate for the upper layer; transient decorative material is a good candidate for motion.</pre>
+    </li>
+    <li class="clause" id="k12">
+      <div class="clause-head"><span class="clause-num">12</span><h4>The diffuse amount errs dry</h4><span class="chip">Diffuse field</span></div>
+      <pre class="clause-text">Decide it from the room the prompt implies and stay on the dry side of it: ~0.18 for a dry, close, in-your-face mix, ~0.35 for a normal pop room, ~0.6 for a cathedral or stadium. It sets how far back the whole scene sits; per-stem &quot;rev_send&quot; only sets the relative depth within it. Every stem feeds the same diffuse bed, so the sends accumulate: a scene that reads as &quot;very wet&quot; stem by stem comes back washed out and smeared. Go above 0.65 only when the prompt names a large reverberant space outright.</pre>
+      <p class="clause-where">Sentences inside the rule defining reverb_amount</p>
+    </li>
+    <li class="clause" id="k13">
+      <div class="clause-head"><span class="clause-num">13</span><h4>Depth comes from azimuth</h4><span class="chip">Room layout</span></div>
+      <pre class="clause-text">The renderer&#x27;s room is x 0 = left wall, 1 = right wall; y 0 = front wall, 1 = rear wall; z 0 = listener plane, 1 = ceiling. A stereo pair --- which is what a bed is, and what an object&#x27;s side is --- always spans the full width, so its anchor buys DEPTH and height and nothing else, and at dist 1.0 the azimuth alone decides that depth:
+|az|   0..45   50     60     70     80     90     110    120   135+
+y      0.00    0.08   0.21   0.32   0.41   0.50   0.68   0.79  1.00
+(at elevation 0; raising a stem pulls its y back towards 0.5). y below 0.5 is in front of the listener, above 0.5 behind. Read the first column: EVERY |az| under 45 collapses onto the front wall, so anchors that look well spread out on paper can all land on the same line.</pre>
+    </li>
+    <li class="clause" id="k14">
+      <div class="clause-head"><span class="clause-num">14</span><h4>Backing vocals behind</h4><span class="chip">Room layout</span></div>
+      <pre class="clause-text">Backing vocals (&quot;backing_vocal&quot;) sit BEHIND the listener: |az| beyond 90, 110..135 being the usual choice, whether the stem ends up a bed or an object whose side pair is placed. Harmony heard from behind widens the scene and leaves the front to the lead it supports; in front it lands on the same line as that lead and the two blur into one thick source.</pre>
+    </li>
+    <li class="clause" id="k15">
+      <div class="clause-head"><span class="clause-num">15</span><h4>Everything else in front</h4><span class="chip">Room layout</span></div>
+      <pre class="clause-text">Everything else static --- every other bed, and the side pair of every static object --- stays in FRONT: |az| below 90, which is y below 0.5 at any dist. Backing vocals are the only class that goes behind; send anything else back there as well and the whole scene slides off the front of the room, leaving the listener inside the mix rather than in front of it.</pre>
+    </li>
+    <li class="clause" id="k16">
+      <div class="clause-head"><span class="clause-num">16</span><h4>Spread the front in depth</h4><span class="chip">Room layout</span></div>
+      <pre class="clause-text">Those front stems must not all take the same depth. Two knobs reach y: the azimuth band 45..90 at dist 1.0, which is the one to use for a bed (a bed belongs on the room boundary, so keep its dist at 1.0), and dist below 1.0, which is how a static object&#x27;s own anchor sets the depth its side pair inherits. az 0 with dist 1.0 puts a pair exactly on the L and R loudspeakers, and a scene where every bed is emitted that way stacks the whole static layer on that one line, its depth contrast gone before the renderer ever sees it. The lead vocal is the one stem that belongs there; spread the rest across y 0.1..0.45 by what they are: rhythm foundation (drum, percussion, bass) nearest the front wall, |az| 50..60; harmonic and comping material (piano, guitar, synth) |az| 60..75; sustained and textural material (string, brass, woodwind, fx) furthest out at |az| 75..88, where the pair reaches the listener&#x27;s own line and wraps around them.</pre>
+    </li>
+    <li class="clause" id="k17">
+      <div class="clause-head"><span class="clause-num">17</span><h4>Restrained, contrasting sends</h4><span class="chip">Diffuse field</span></div>
+      <pre class="clause-text">&quot;rev_send&quot; is per-stem and still restrained: leads, drums and transient material 0.15..0.3; pads, strings and textural material 0.35..0.55; reserve above 0.7 for a stem that is meant to sit at the back of the room. Do not give every stem the same value --- the point of this field is the depth contrast between them.</pre>
+    </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="schema">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">4 · Schema</span>
+      <h2>The plan: one typed record per stem</h2>
+      <p>The planner answers through structured outputs constrained by a JSON Schema: an array of records and one scene-level diffuse amount. Ranges are declared in the schema and checked again by the validator, which appends an audit field, <code>_repairs</code>, to every record it changes.</p>
+    </div>
+    <div class="schema-grid">
+      <div class="table-scroll">
+        <table class="tbl field-table">
+          <thead><tr><th>Field</th><th>Type / range</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>stem</code></td><td>enum of 12</td><td>vocal, backing_vocal, drum, percussion, bass, guitar, piano, synth, string, brass, woodwind, fx</td></tr>
+            <tr><td><code>role</code></td><td>bed | object</td><td>A bed joins the static layer and carries no trajectory; at most five stems become objects.</td></tr>
+            <tr><td><code>layer</code></td><td>lower | upper | mixed</td><td>Listener plane, height layer, or both.</td></tr>
+            <tr><td><code>base.az</code></td><td>−180 … 180°</td><td>Azimuth, clockwise positive, 0° ahead.</td></tr>
+            <tr><td><code>base.el</code></td><td>0 … 90°</td><td>Elevation, 0° is the listener plane.</td></tr>
+            <tr><td><code>base.dist</code></td><td>0 … 1</td><td>Normalised distance; 1.0 sits on the loudspeakers.</td></tr>
+            <tr><td><code>traj.type</code></td><td>enum of 10</td><td>One motion primitive (see below).</td></tr>
+            <tr><td><code>traj.period_bars</code></td><td>0.25 … 64</td><td>Period P in bars (in beats when <code>sync.anchor</code> is beat).</td></tr>
+            <tr><td><code>traj.phase</code></td><td>0 … 1</td><td>Phase offset ρ.</td></tr>
+            <tr><td><code>traj.direction</code></td><td>±1</td><td>Orbit and helix: +1 is clockwise.</td></tr>
+            <tr><td><code>traj.d_az</code> · <code>d_el</code> · <code>d_r</code></td><td>±180° · ±120° · ±1</td><td>Excursions: arc and ping-pong · helix and sweep · breathe.</td></tr>
+            <tr><td><code>traj.kappa</code></td><td>0.25 … 8</td><td>Helix: elevation cycles per turn.</td></tr>
+            <tr><td><code>traj.p1</code> · <code>p2</code></td><td>[X, Y, Z]</td><td>Fly-by start and end in the listener frame (X right, Y front, Z up).</td></tr>
+            <tr><td><code>traj.f_r</code> · <code>sigma</code></td><td>0.01 … 5 Hz · 0 … 60°</td><td>Drift: wander rate and range.</td></tr>
+            <tr><td><code>width</code></td><td>0 … 1</td><td>Object spread.</td></tr>
+            <tr><td><code>rev_send</code></td><td>0 … 1</td><td>Send into the diffuse bed, scaled by <code>reverb_amount</code>.</td></tr>
+            <tr><td><code>split_lr</code></td><td>boolean, optional</td><td>Bed: hard-left/right pair. Object: mid/side split, the mid moves and the side keeps the width.</td></tr>
+            <tr><td><code>sync.anchor</code></td><td>downbeat | beat | section</td><td>The grid the phase advances on; section restarts it at every boundary.</td></tr>
+            <tr><td><code>sync.section_map</code></td><td>section → primitive</td><td>Per-section override for intro, verse, pre-chorus, chorus, bridge, outro.</td></tr>
+            <tr><td><code>why</code></td><td>string</td><td>One-line rationale for the engineer; consumed by nothing.</td></tr>
+            <tr class="group"><td><code>reverb_amount</code></td><td>0 … 1</td><td>Scene-level diffuse amount α, multiplied onto every <code>rev_send</code>.</td></tr>
+            <tr><td><code>_repairs</code></td><td>audit field</td><td>Reason codes appended by the validator; not part of the schema.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <pre class="code"><code id="example-record">One record of a demo plan appears here.</code></pre>
+        <p class="example-cap" id="example-cap"></p>
+      </div>
+    </div>
+
+    <h3 class="sub">Ten primitives, ten closed-form bounds</h3>
+    <div class="schema-grid">
+      <div class="table-scroll">
+        <table class="tbl prim-table">
+          <thead><tr><th>Primitive</th><th>Displacement of the anchor (θ₀, φ₀, r₀)</th><th>c = ω̄ / Ω</th><th class="r">Uses</th></tr></thead>
+          <tbody>
+            <tr><td>static</td><td>—</td><td>0</td><td class="r">181</td></tr>
+            <tr><td>scatter</td><td>(θ₀, φ₀) ← lattice point</td><td>0</td><td class="r">4</td></tr>
+            <tr><td>breathe</td><td>r = r₀ + Δ<sub>r</sub> sin ψ</td><td>0</td><td class="r">22</td></tr>
+            <tr class="group"><td>orbit</td><td>θ = θ₀ + ψ</td><td>cos φ₀</td><td class="r">3</td></tr>
+            <tr><td>arc</td><td>θ = θ₀ + Δ<sub>θ</sub> sin ψ</td><td>|Δ<sub>θ</sub>| cos φ₀</td><td class="r">36</td></tr>
+            <tr><td>pingpong</td><td>θ = θ₀ + Δ<sub>θ</sub> Λ(ψ)</td><td>(2/π) |Δ<sub>θ</sub>| cos φ₀</td><td class="r">13</td></tr>
+            <tr><td>sweep</td><td>φ = φ₀ + ½ Δ<sub>φ</sub> (1 − cos ψ)</td><td>½ |Δ<sub>φ</sub>|</td><td class="r">2</td></tr>
+            <tr><td>helix</td><td>θ = θ₀ + ψ,&nbsp; φ = φ₀ + Δ<sub>φ</sub> sin κψ</td><td>√(1 + κ² Δ<sub>φ</sub>²)</td><td class="r">5</td></tr>
+            <tr><td>flyby</td><td><b>p</b> = <b>p</b>₁ + (<b>p</b>₂ − <b>p</b>₁) ζ(u)</td><td>3L / (4π d<sub>min</sub>)</td><td class="r">3</td></tr>
+            <tr class="group"><td>drift</td><td>(θ, φ) += σ <b>n</b>(t)</td><td>ω̄<sub>rms</sub> = 2π f<sub>r</sub> σ √(1 + cos² φ₀)</td><td class="r">7</td></tr>
+          </tbody>
+          <caption>ψ is the bar phase; Λ(ψ) = (2/π) arcsin sin ψ; ζ(u) = 3u² − 2u³ with u = ψ/2π clipped to [0, 1]; κ the helix elevation cycles per turn; L and d<sub>min</sub> the fly-by path length and closest approach; <b>n</b> unit-variance noise band-limited at f<sub>r</sub>. Uses: records among the 276 guided records of the two-LLM study (paper, Sec. 4.2). Seven bounds are attained; helix and fly-by are relaxed and drift is bounded in rms.</caption>
+        </table>
+      </div>
+      <div class="card bound">
+        <p>Motion runs on musical time. With the bar position b(t) interpolated between detected downbeats, a record of period P bars, phase ρ and direction d has phase <span class="formula">ψ(t) = 2π (d·b(t)/P + ρ)</span>, so every primitive is bar-synchronous by construction and stays locked under tempo drift.</p>
+        <p>The angular speed on the unit sphere, <span class="formula">ω = (φ̇² + cos²φ · θ̇²)<sup>½</sup></span>, obeys <span class="formula">ω ≤ c·Ω</span> with <span class="formula">Ω = 2π / (P·T<sub>b</sub>)</span>, where T<sub>b</sub> is the fifth-percentile bar duration and c depends only on the record's own excursions and elevation. Because c does not depend on P, the bound inverts: <span class="formula">P ≥ P<sub>min</sub> = 2πc / (ω*·T<sub>b</sub>)</span>.</p>
+        <p>Feasibility against ω* = 90°/s is therefore decided per record before any audio is rendered, and the repair sets P ← ⌈P<sub>min</sub>⌉, keeping the primitive, its excursion and its bar synchrony. Drift, the one bound free of P, is repaired by scaling f<sub>r</sub>.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Repair codes in the six demo plans</h3>
+    <dl class="repairs-list" id="repair-codes"></dl>
+    <p class="small muted" style="margin-top:12px" id="repair-note"></p>
+
+    <details class="more">
+      <summary>Full JSON Schema of the plan</summary>
+      <p class="small muted" style="margin-top:10px">Canonical form, as in <a href="data/plan_schema.json">data/plan_schema.json</a>. For OpenAI's strict structured outputs, optional fields are made required and nullable, and numeric ranges move into the descriptions; the validator re-checks them locally.</p>
+      <pre class="code"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;records&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;stem&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [
+              &quot;vocal&quot;,
+              &quot;backing_vocal&quot;,
+              &quot;drum&quot;,
+              &quot;percussion&quot;,
+              &quot;bass&quot;,
+              &quot;guitar&quot;,
+              &quot;piano&quot;,
+              &quot;synth&quot;,
+              &quot;string&quot;,
+              &quot;brass&quot;,
+              &quot;woodwind&quot;,
+              &quot;fx&quot;
+            ]
+          },
+          &quot;role&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [
+              &quot;bed&quot;,
+              &quot;object&quot;
+            ]
+          },
+          &quot;layer&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [
+              &quot;lower&quot;,
+              &quot;upper&quot;,
+              &quot;mixed&quot;
+            ]
+          },
+          &quot;base&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;additionalProperties&quot;: false,
+            &quot;properties&quot;: {
+              &quot;az&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;minimum&quot;: -180.0,
+                &quot;maximum&quot;: 180.0,
+                &quot;description&quot;: &quot;Azimuth in degrees, clockwise positive, 0 is ahead&quot;
+              },
+              &quot;el&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;minimum&quot;: 0.0,
+                &quot;maximum&quot;: 90.0,
+                &quot;description&quot;: &quot;Elevation in degrees, 0 is the listener plane&quot;
+              },
+              &quot;dist&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;minimum&quot;: 0.0,
+                &quot;maximum&quot;: 1.0,
+                &quot;description&quot;: &quot;Normalised distance [0,1]&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;az&quot;,
+              &quot;el&quot;,
+              &quot;dist&quot;
+            ]
+          },
+          &quot;traj&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;additionalProperties&quot;: false,
+            &quot;properties&quot;: {
+              &quot;type&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;enum&quot;: [
+                  &quot;static&quot;,
+                  &quot;orbit&quot;,
+                  &quot;arc&quot;,
+                  &quot;pingpong&quot;,
+                  &quot;helix&quot;,
+                  &quot;sweep&quot;,
+                  &quot;breathe&quot;,
+                  &quot;scatter&quot;,
+                  &quot;flyby&quot;,
+                  &quot;drift&quot;
+                ]
+              },
+              &quot;period_bars&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;minimum&quot;: 0.25,
+                &quot;maximum&quot;: 64.0,
+                &quot;description&quot;: &quot;Period P. The unit follows sync.anchor: bars for downbeat/section, beats for beat&quot;
+              },
+              &quot;phase&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;minimum&quot;: 0.0,
+                &quot;maximum&quot;: 1.0,
+                &quot;description&quot;: &quot;Phase offset rho, [0,1)&quot;
+              },
+              &quot;direction&quot;: {
+                &quot;type&quot;: &quot;integer&quot;,
+                &quot;enum&quot;: [
+                  -1,
+                  1
+                ],
+                &quot;description&quot;: &quot;Rotation direction: +1 clockwise (azimuth increasing), -1 counter-clockwise. Used by ORBIT and HELIX&quot;
+              },
+              &quot;d_az&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;minimum&quot;: -180.0,
+                &quot;maximum&quot;: 180.0,
+                &quot;description&quot;: &quot;Azimuth excursion in degrees, for ARC/PINGPONG&quot;
+              },
+              &quot;d_el&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;minimum&quot;: -120.0,
+                &quot;maximum&quot;: 120.0,
+                &quot;description&quot;: &quot;Elevation excursion in degrees, for HELIX/SWEEP&quot;
+              },
+              &quot;d_r&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;minimum&quot;: -1.0,
+                &quot;maximum&quot;: 1.0,
+                &quot;description&quot;: &quot;Distance excursion, for BREATHE&quot;
+              },
+              &quot;kappa&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;minimum&quot;: 0.25,
+                &quot;maximum&quot;: 8.0,
+                &quot;description&quot;: &quot;Elevation-to-azimuth frequency ratio, for HELIX&quot;
+              },
+              &quot;p1&quot;: {
+                &quot;type&quot;: &quot;array&quot;,
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;description&quot;: &quot;FLYBY start point in listener coordinates [X right, Y front, Z up], same unit as dist (1.0 is about the reference radius)&quot;
+              },
+              &quot;p2&quot;: {
+                &quot;type&quot;: &quot;array&quot;,
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;description&quot;: &quot;FLYBY end point, same convention as p1&quot;
+              },
+              &quot;f_r&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;minimum&quot;: 0.01,
+                &quot;maximum&quot;: 5.0,
+                &quot;description&quot;: &quot;Band-limited noise cutoff for DRIFT, in Hz. Larger wanders faster&quot;
+              },
+              &quot;sigma&quot;: {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;minimum&quot;: 0.0,
+                &quot;maximum&quot;: 60.0,
+                &quot;description&quot;: &quot;Steady-state standard deviation for DRIFT, in degrees: the angular range of the wander&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;type&quot;,
+              &quot;period_bars&quot;,
+              &quot;phase&quot;,
+              &quot;d_az&quot;,
+              &quot;d_el&quot;,
+              &quot;d_r&quot;,
+              &quot;kappa&quot;
+            ]
+          },
+          &quot;width&quot;: {
+            &quot;type&quot;: &quot;number&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;maximum&quot;: 1.0,
+            &quot;description&quot;: &quot;Object spread [0,1]&quot;
+          },
+          &quot;rev_send&quot;: {
+            &quot;type&quot;: &quot;number&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;maximum&quot;: 1.0,
+            &quot;description&quot;: &quot;Send level into the diffuse bed [0,1]&quot;
+          },
+          &quot;split_lr&quot;: {
+            &quot;type&quot;: &quot;boolean&quot;,
+            &quot;description&quot;: &quot;Export this stem&#x27;s two channels hard-left and hard-right (x=0 / x=1), taking only depth and height from the anchor. False places them symmetrically about the anchor instead, separated by \&quot;width\&quot;. For an \&quot;object\&quot; stem it decides whether the mid/side split happens at all: false folds the stem to one channel that travels as a single point. Omit for the default (true)&quot;
+          },
+          &quot;sync&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;additionalProperties&quot;: false,
+            &quot;properties&quot;: {
+              &quot;anchor&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;enum&quot;: [
+                  &quot;downbeat&quot;,
+                  &quot;beat&quot;,
+                  &quot;section&quot;
+                ]
+              },
+              &quot;section_map&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;additionalProperties&quot;: false,
+                &quot;properties&quot;: {
+                  &quot;intro&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;enum&quot;: [
+                      &quot;static&quot;,
+                      &quot;orbit&quot;,
+                      &quot;arc&quot;,
+                      &quot;pingpong&quot;,
+                      &quot;helix&quot;,
+                      &quot;sweep&quot;,
+                      &quot;breathe&quot;,
+                      &quot;scatter&quot;,
+                      &quot;flyby&quot;,
+                      &quot;drift&quot;
+                    ]
+                  },
+                  &quot;verse&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;enum&quot;: [
+                      &quot;static&quot;,
+                      &quot;orbit&quot;,
+                      &quot;arc&quot;,
+                      &quot;pingpong&quot;,
+                      &quot;helix&quot;,
+                      &quot;sweep&quot;,
+                      &quot;breathe&quot;,
+                      &quot;scatter&quot;,
+                      &quot;flyby&quot;,
+                      &quot;drift&quot;
+                    ]
+                  },
+                  &quot;pre-chorus&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;enum&quot;: [
+                      &quot;static&quot;,
+                      &quot;orbit&quot;,
+                      &quot;arc&quot;,
+                      &quot;pingpong&quot;,
+                      &quot;helix&quot;,
+                      &quot;sweep&quot;,
+                      &quot;breathe&quot;,
+                      &quot;scatter&quot;,
+                      &quot;flyby&quot;,
+                      &quot;drift&quot;
+                    ]
+                  },
+                  &quot;chorus&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;enum&quot;: [
+                      &quot;static&quot;,
+                      &quot;orbit&quot;,
+                      &quot;arc&quot;,
+                      &quot;pingpong&quot;,
+                      &quot;helix&quot;,
+                      &quot;sweep&quot;,
+                      &quot;breathe&quot;,
+                      &quot;scatter&quot;,
+                      &quot;flyby&quot;,
+                      &quot;drift&quot;
+                    ]
+                  },
+                  &quot;bridge&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;enum&quot;: [
+                      &quot;static&quot;,
+                      &quot;orbit&quot;,
+                      &quot;arc&quot;,
+                      &quot;pingpong&quot;,
+                      &quot;helix&quot;,
+                      &quot;sweep&quot;,
+                      &quot;breathe&quot;,
+                      &quot;scatter&quot;,
+                      &quot;flyby&quot;,
+                      &quot;drift&quot;
+                    ]
+                  },
+                  &quot;outro&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;enum&quot;: [
+                      &quot;static&quot;,
+                      &quot;orbit&quot;,
+                      &quot;arc&quot;,
+                      &quot;pingpong&quot;,
+                      &quot;helix&quot;,
+                      &quot;sweep&quot;,
+                      &quot;breathe&quot;,
+                      &quot;scatter&quot;,
+                      &quot;flyby&quot;,
+                      &quot;drift&quot;
+                    ]
+                  }
+                },
+                &quot;required&quot;: []
+              }
+            },
+            &quot;required&quot;: [
+              &quot;anchor&quot;,
+              &quot;section_map&quot;
+            ]
+          },
+          &quot;why&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;description&quot;: &quot;One-line rationale, for post-hoc inspection only&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;stem&quot;,
+          &quot;role&quot;,
+          &quot;layer&quot;,
+          &quot;base&quot;,
+          &quot;traj&quot;,
+          &quot;width&quot;,
+          &quot;rev_send&quot;,
+          &quot;sync&quot;,
+          &quot;why&quot;
+        ]
+      }
+    },
+    &quot;reverb_amount&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;minimum&quot;: 0.0,
+      &quot;maximum&quot;: 1.0,
+      &quot;description&quot;: &quot;Scene-level diffuse amount [0,1]: 0 fully dry, 1 wettest. Multiplied on top of each stem&#x27;s rev_send&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;records&quot;,
+    &quot;reverb_amount&quot;
+  ]
+}</code></pre>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>3D-Copilot audio demo · Shaofan Yang, Kai Li and Ruochen Wang, Dolby Laboratories.</p>
+    <p>Songs generated with Suno v5.5; plans written by GPT-5.4. Web audio and page data are built from the WAV masters by <a href="https://github.com/ShaofanYang/3D-Copilot/blob/main/tools/build_site.py"><code>tools/build_site.py</code></a>.</p>
+  </div>
+</footer>
+</body>
+</html>

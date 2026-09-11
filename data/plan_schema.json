@@ -1,0 +1,332 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "stem": {
+            "type": "string",
+            "enum": [
+              "vocal",
+              "backing_vocal",
+              "drum",
+              "percussion",
+              "bass",
+              "guitar",
+              "piano",
+              "synth",
+              "string",
+              "brass",
+              "woodwind",
+              "fx"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "bed",
+              "object"
+            ]
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "lower",
+              "upper",
+              "mixed"
+            ]
+          },
+          "base": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "az": {
+                "type": "number",
+                "minimum": -180.0,
+                "maximum": 180.0,
+                "description": "Azimuth in degrees, clockwise positive, 0 is ahead"
+              },
+              "el": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 90.0,
+                "description": "Elevation in degrees, 0 is the listener plane"
+              },
+              "dist": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "description": "Normalised distance [0,1]"
+              }
+            },
+            "required": [
+              "az",
+              "el",
+              "dist"
+            ]
+          },
+          "traj": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "static",
+                  "orbit",
+                  "arc",
+                  "pingpong",
+                  "helix",
+                  "sweep",
+                  "breathe",
+                  "scatter",
+                  "flyby",
+                  "drift"
+                ]
+              },
+              "period_bars": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 64.0,
+                "description": "Period P. The unit follows sync.anchor: bars for downbeat/section, beats for beat"
+              },
+              "phase": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "description": "Phase offset rho, [0,1)"
+              },
+              "direction": {
+                "type": "integer",
+                "enum": [
+                  -1,
+                  1
+                ],
+                "description": "Rotation direction: +1 clockwise (azimuth increasing), -1 counter-clockwise. Used by ORBIT and HELIX"
+              },
+              "d_az": {
+                "type": "number",
+                "minimum": -180.0,
+                "maximum": 180.0,
+                "description": "Azimuth excursion in degrees, for ARC/PINGPONG"
+              },
+              "d_el": {
+                "type": "number",
+                "minimum": -120.0,
+                "maximum": 120.0,
+                "description": "Elevation excursion in degrees, for HELIX/SWEEP"
+              },
+              "d_r": {
+                "type": "number",
+                "minimum": -1.0,
+                "maximum": 1.0,
+                "description": "Distance excursion, for BREATHE"
+              },
+              "kappa": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 8.0,
+                "description": "Elevation-to-azimuth frequency ratio, for HELIX"
+              },
+              "p1": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "FLYBY start point in listener coordinates [X right, Y front, Z up], same unit as dist (1.0 is about the reference radius)"
+              },
+              "p2": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "FLYBY end point, same convention as p1"
+              },
+              "f_r": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 5.0,
+                "description": "Band-limited noise cutoff for DRIFT, in Hz. Larger wanders faster"
+              },
+              "sigma": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 60.0,
+                "description": "Steady-state standard deviation for DRIFT, in degrees: the angular range of the wander"
+              }
+            },
+            "required": [
+              "type",
+              "period_bars",
+              "phase",
+              "d_az",
+              "d_el",
+              "d_r",
+              "kappa"
+            ]
+          },
+          "width": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "Object spread [0,1]"
+          },
+          "rev_send": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "Send level into the diffuse bed [0,1]"
+          },
+          "split_lr": {
+            "type": "boolean",
+            "description": "Export this stem's two channels hard-left and hard-right (x=0 / x=1), taking only depth and height from the anchor. False places them symmetrically about the anchor instead, separated by \"width\". For an \"object\" stem it decides whether the mid/side split happens at all: false folds the stem to one channel that travels as a single point. Omit for the default (true)"
+          },
+          "sync": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "anchor": {
+                "type": "string",
+                "enum": [
+                  "downbeat",
+                  "beat",
+                  "section"
+                ]
+              },
+              "section_map": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "intro": {
+                    "type": "string",
+                    "enum": [
+                      "static",
+                      "orbit",
+                      "arc",
+                      "pingpong",
+                      "helix",
+                      "sweep",
+                      "breathe",
+                      "scatter",
+                      "flyby",
+                      "drift"
+                    ]
+                  },
+                  "verse": {
+                    "type": "string",
+                    "enum": [
+                      "static",
+                      "orbit",
+                      "arc",
+                      "pingpong",
+                      "helix",
+                      "sweep",
+                      "breathe",
+                      "scatter",
+                      "flyby",
+                      "drift"
+                    ]
+                  },
+                  "pre-chorus": {
+                    "type": "string",
+                    "enum": [
+                      "static",
+                      "orbit",
+                      "arc",
+                      "pingpong",
+                      "helix",
+                      "sweep",
+                      "breathe",
+                      "scatter",
+                      "flyby",
+                      "drift"
+                    ]
+                  },
+                  "chorus": {
+                    "type": "string",
+                    "enum": [
+                      "static",
+                      "orbit",
+                      "arc",
+                      "pingpong",
+                      "helix",
+                      "sweep",
+                      "breathe",
+                      "scatter",
+                      "flyby",
+                      "drift"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string",
+                    "enum": [
+                      "static",
+                      "orbit",
+                      "arc",
+                      "pingpong",
+                      "helix",
+                      "sweep",
+                      "breathe",
+                      "scatter",
+                      "flyby",
+                      "drift"
+                    ]
+                  },
+                  "outro": {
+                    "type": "string",
+                    "enum": [
+                      "static",
+                      "orbit",
+                      "arc",
+                      "pingpong",
+                      "helix",
+                      "sweep",
+                      "breathe",
+                      "scatter",
+                      "flyby",
+                      "drift"
+                    ]
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "anchor",
+              "section_map"
+            ]
+          },
+          "why": {
+            "type": "string",
+            "description": "One-line rationale, for post-hoc inspection only"
+          }
+        },
+        "required": [
+          "stem",
+          "role",
+          "layer",
+          "base",
+          "traj",
+          "width",
+          "rev_send",
+          "sync",
+          "why"
+        ]
+      }
+    },
+    "reverb_amount": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Scene-level diffuse amount [0,1]: 0 fully dry, 1 wettest. Multiplied on top of each stem's rev_send"
+    }
+  },
+  "required": [
+    "records",
+    "reverb_amount"
+  ]
+}
