@@ -3,7 +3,7 @@
 Demo page for **3D-Copilot: Knowledge-Driven and Interpretable Automated Spatial Object Music Mixing**
 (Shaofan Yang, Kai Li and Ruochen Wang, Dolby Laboratories; submitted to ICASSP 2027).
 
-**Page: <https://shaofanyang.github.io/3D-Copilot/>**
+**Page: <https://shaofanyang.github.io/3D-Mixing-Copilot/>**
 
 - **Listen** – six Suno v5.5 songs, each switchable between the original stereo and a binaural
   rendering of the proposed system's 7.1.4 mix (S4), in lockstep.
